@@ -1,0 +1,25 @@
+{
+  "story_id": "public_08",
+  "child": {
+    "first_name": "امیرعلی",
+    "age": 5,
+    "interests": [
+      "قطار",
+      "ایستگاه",
+      "سفر"
+    ],
+    "favorite_character": "دوست تازهٔ سفر",
+    "reading_level": "بسیار ساده و آرامش‌بخش"
+  },
+  "story_request": {
+    "theme": "کمک به دوست و کنار آمدن با تجربهٔ جدید",
+    "moral": "کمک کردن تجربهٔ تازه را آرام‌تر می‌کند",
+    "setting": "سفر با قطار",
+    "target_word_count": 225,
+    "must_include": [
+      "یک دوست تازه",
+      "یک مسئلهٔ ساده در سفر"
+    ],
+    "avoid": []
+  }
+}

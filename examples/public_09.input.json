@@ -1,0 +1,26 @@
+{
+  "story_id": "public_09",
+  "child": {
+    "first_name": "مهسا",
+    "age": 8,
+    "interests": [
+      "گل‌ها",
+      "گیاهان",
+      "جادو"
+    ],
+    "favorite_character": "باغبان کوچک",
+    "reading_level": "ابتدایی"
+  },
+  "story_request": {
+    "theme": "مراقبت و مسئولیت‌پذیری",
+    "moral": "مراقبت منظم به رشد کمک می‌کند",
+    "setting": "باغ جادویی",
+    "target_word_count": 450,
+    "must_include": [
+      "گیاهی که با مراقبت رشد می‌کند"
+    ],
+    "avoid": [
+      "پیام غیرواقعی دربارهٔ طبیعت"
+    ]
+  }
+}

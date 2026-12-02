@@ -1,0 +1,8 @@
+{"time": "2026-11-20T18:45:47.445655+00:00", "event": "started", "story_id": "public_04"}
+{"time": "2026-11-20T18:45:47.447253+00:00", "event": "handoff", "agent": "Author", "stage": "draft"}
+{"time": "2026-11-20T18:46:28.044731+00:00", "event": "invalid_response", "agent": "Author", "stage": "draft"}
+{"time": "2026-11-20T18:46:28.045311+00:00", "event": "handoff", "agent": "Author", "stage": "revision"}
+{"time": "2026-11-20T18:47:11.604888+00:00", "event": "invalid_response", "agent": "Author", "stage": "revision"}
+{"time": "2026-11-20T18:47:11.605434+00:00", "event": "handoff", "agent": "Author", "stage": "revision"}
+{"time": "2026-11-20T18:47:57.426761+00:00", "event": "invalid_response", "agent": "Author", "stage": "revision"}
+{"time": "2026-11-20T18:47:57.427302+00:00", "event": "no_safe_draft"}
