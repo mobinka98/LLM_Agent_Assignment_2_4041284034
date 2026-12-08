@@ -81,6 +81,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(len(set(client.system_messages)), 3)
         self.assertEqual(client.tasks[1]["draft"], DRAFT)
         self.assertEqual(client.tasks[2]["source_draft"], DRAFT)
+        self.assertEqual(client.tasks[2]["editor_feedback"], review()["feedback"])
         self.assertEqual(client.tasks[3]["draft"], NARRATED)
         self.assertTrue(client.closed)
 

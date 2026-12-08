@@ -87,8 +87,12 @@ foreach ($number in 1..10) {
 
 ## Local run with Ollama
 
-With Ollama running and `qwen3:8b` installed, the same workflow can run locally without an AvalAI key. Set `HW2_OLLAMA_MODEL` to select another installed model. [Ollama API documentation](https://docs.ollama.com/api/openai-compatibility#local-server-usage)
+The local runner uses `qwen3.8:27b` by default and requires no AvalAI key. Start Ollama and install the model with `ollama pull qwen3.8:27b`. The local client uses the Ollama chat API with an 8,192-token context window and JSON schemas. The Author drafts a planned number of paragraphs. The Storyteller receives the Editor's notes and edits selected passages for reading aloud. [Ollama chat API](https://docs.ollama.com/api/chat) · [Structured outputs](https://docs.ollama.com/capabilities/structured-outputs)
 
 ```sh
 python run_ollama.py --input examples/public_02.input.json --output examples/public_02.ollama.output.json --debug logs/ollama_manual_public_02.jsonl
 ```
+
+Set `HW2_OLLAMA_MODEL` to select another installed local model. Set `HW2_OLLAMA_SEED` to an integer to repeat the sampling setup. The local request timeout defaults to 900 seconds and can be set with `HW2_OLLAMA_TIMEOUT_SECONDS`. The editor evaluates content separately from the JSON schema and word count checks.
+
+The ten `*.ollama_native_27b.output.json` files are the original retest outputs and match the accompanying logs. All ten meet their word ranges, and seven use the Storyteller's edit. The `*.ollama_reviewed.output.json` files contain the same examples after an editorial pass for readability, continuity, and fidelity to the brief. The 27B model took about 105 minutes for the full run on the test machine. For a faster local run, install `qwen3:8b` and select it with `HW2_OLLAMA_MODEL`. It reached the word range in seven of the ten requests tested. [Report](report.md)

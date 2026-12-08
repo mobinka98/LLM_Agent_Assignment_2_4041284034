@@ -1,3 +1,4 @@
 autogen-agentchat==0.7.5
-autogen-ext[openai]==0.7.5
+autogen-ext[ollama,openai]==0.7.5
+ollama==0.6.5
 openai==3.57.0

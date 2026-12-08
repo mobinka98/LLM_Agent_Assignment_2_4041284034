@@ -55,6 +55,17 @@ def story_feedback(story, request):
     spelling = r"[\s\u200c’\-]*".join(letters)
     if not re.search(rf"(?<!\w){spelling}(?!\w)", story["story"].translate(PERSIAN_LETTERS), re.I):
         feedback.append(f"نام «{request.child['first_name']}» باید در خود داستان و در دل ماجرا آمده باشد.")
+    previous_phrases = []
+    for paragraph in story["story"].split("\n\n"):
+        words = re.findall(r"\w+", paragraph.translate(PERSIAN_LETTERS).casefold())
+        if len(words) < 18:
+            continue
+        phrases = set(zip(words, words[1:], words[2:], words[3:]))
+        if any(len(phrases & earlier) >= 0.7 * min(len(phrases), len(earlier))
+               for earlier in previous_phrases):
+            feedback.append("دو بند متن به‌شدت شبیه هم هستند. بند تکراری را با رویداد یا جزئیات تازه جایگزین کن.")
+            break
+        previous_phrases.append(phrases)
     return feedback
 
 
@@ -95,9 +106,9 @@ async def generate_story(request, client, trace):
         if review["safe"]:
             rank = (not checks, review["score"], revision)
             if best_rank is None or rank > best_rank:
-                best, best_rank = draft, rank
+                best, best_rank = (draft, review["feedback"]), rank
         if review["decision"] == "approve" and not checks:
-            selected = draft
+            selected = (draft, review["feedback"])
             trace.write("draft_selected", revision=revision, reason="approved")
             break
         if revision < MAX_REVISIONS:
@@ -110,19 +121,21 @@ async def generate_story(request, client, trace):
         selected = best
         trace.write("draft_selected", revision=best_rank[2], reason="best_safe_at_revision_limit")
 
-    final = selected
+    selected_draft, editor_feedback = selected
+    final = selected_draft
     try:
         narrated = await ask(
             storyteller, parse_story, trace, "narration",
-            brief=brief, source_draft=selected, source_word_count=count_words(selected["story"]),
+            brief=brief, source_draft=selected_draft, source_word_count=count_words(selected_draft["story"]),
+            editor_feedback=editor_feedback,
         )
         review = await ask(
-            editor, parse_review, trace, "final_review", brief=brief, source_draft=selected,
+            editor, parse_review, trace, "final_review", brief=brief, source_draft=selected_draft,
             draft=narrated, word_count=count_words(narrated["story"]),
         )
         if (
             review["decision"] == "approve"
-            and narrated["moral"] == selected["moral"]
+            and narrated["moral"] == selected_draft["moral"]
             and not story_feedback(narrated, request)
         ):
             final = narrated
@@ -131,5 +144,5 @@ async def generate_story(request, client, trace):
     except ContractError:
         trace.write("narration_discarded", reason="invalid_model_response")
 
-    trace.write("completed", from_agent="Storyteller" if final is not selected else "Author")
+    trace.write("completed", from_agent="Storyteller" if final is not selected_draft else "Author")
     return {"story_id": request.story_id, **final, "age_range": request.age_range}
